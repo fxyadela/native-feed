@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>反转X</title>
+<style>
+  :root { color-scheme:light; --paper:#F5F3EE; --dot:#DAD5CA; --ink:#1A1A18; --muted:#66625A; --card:#FFFFFF; --yel:#FFD23F; --line:#EEEAE2; --seg:#EAE6DD; }
+  * { box-sizing: border-box; }
+  body { margin:0; width:340px; color:var(--ink); font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(circle,var(--dot) 1px,transparent 1.2px) 0 0/12px 12px, var(--paper); }
+  @media (pointer: coarse) { body { width:100%; min-width:300px; } }
+  .wrap { padding:16px 16px 14px; display:flex; flex-direction:column; gap:12px; }
+  button, input, select { font:inherit; color:inherit; }
+
+  .top { display:flex; justify-content:space-between; align-items:center; }
+  .top b { display:flex; align-items:center; gap:7px; font-size:15px; }
+  .top img { width:24px; height:24px; }
+  .pill { font-size:11px; font-weight:600; border-radius:6px; padding:1px 7px; background:var(--yel); }
+  .pill.off { background:var(--seg); color:var(--muted); }
+  .big { display:flex; align-items:baseline; gap:6px; }
+  .big strong { font:800 44px/1 -apple-system,"SF Pro Rounded","PingFang SC",sans-serif; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big span { font-size:13px; font-weight:600; margin-right:12px; }
+
+  .tabs { display:flex; gap:4px; background:var(--seg); border-radius:999px; padding:3px; }
+  .tabs button { flex:1; border:0; background:none; font-size:13px; font-weight:600; padding:6px 0; border-radius:999px; color:var(--muted); cursor:pointer; }
+  .tabs button[aria-selected="true"] { background:var(--ink); color:#fff; }
+  section { display:flex; flex-direction:column; gap:12px; }
+  section[hidden] { display:none; }
+
+  .card { background:var(--card); border-radius:16px; padding:2px 14px; box-shadow:0 1px 2px rgba(60,50,30,.06); }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .row .t { font-weight:600; }
+  .row small { display:block; font-size:12px; color:var(--muted); font-weight:400; }
+  kbd { font:11px ui-monospace,Menlo,monospace; border:1px solid #DCD7CC; border-bottom-width:2px; border-radius:4px; padding:0 4px; }
+
+  /* 开关：真复选框 */
+  .sw { appearance:none; -webkit-appearance:none; margin:0; width:42px; height:24px; border-radius:12px; background:#DDD8CD; position:relative; flex:none; cursor:pointer; transition:background .15s; }
+  .sw::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.15); transition:left .15s; }
+  .sw:checked { background:var(--ink); } .sw:checked::after { left:21px; }
+  .sw:focus-visible, .seg button:focus-visible, .tabs button:focus-visible, .prov button:focus-visible { outline:2px solid #E0B200; outline-offset:2px; }
+
+  .seg { display:flex; background:#F0EDE6; border-radius:999px; padding:2px; flex:none; }
+  .seg button { border:0; background:none; font-size:12px; padding:3px 9px; border-radius:999px; color:var(--muted); cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:#fff; color:var(--ink); font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,.1); }
+
+  .stk { display:flex; flex-wrap:wrap; gap:7px; padding:2px 0 12px; align-items:center; }
+  .tag { background:#fff; border:2px solid #fff; outline:1px solid #E4DFD4; box-shadow:0 2px 4px rgba(60,50,30,.12); border-radius:999px; font-size:12px; font-weight:600; padding:2px 4px 2px 9px; display:inline-flex; align-items:center; }
+  .tag:nth-child(3n+1) { transform:rotate(1.5deg); } .tag:nth-child(3n+2) { transform:rotate(-2deg); }
+  .tag button { border:0; background:none; color:var(--muted); cursor:pointer; padding:0 4px; font-size:13px; line-height:1; }
+  .tag button:hover { color:var(--ink); }
+  .add { border:1.5px dashed #CFC9BC; border-radius:999px; font-size:12px; padding:2px 10px; width:124px; background:transparent; outline:0; user-select:text; -webkit-user-select:text; }
+  .add:focus { border-color:var(--ink); border-style:solid; }
+  .paste-btn { border:1px solid #DCD7CC; border-radius:999px; font-size:11.5px; font-weight:600; padding:2px 9px; background:#F0EDE6; color:var(--ink); cursor:pointer; flex:none; }
+  .paste-btn:hover { background:var(--yel); border-color:var(--ink); }
+  .empty { font-size:12px; color:var(--muted); width:100%; }
+
+  .lang-presets { display:flex; gap:4px; flex:none; }
+  .lang-presets button { border:1px solid #DCD7CC; background:#F0EDE6; border-radius:999px; font-size:11px; font-weight:600; padding:2px 8px; color:var(--ink); cursor:pointer; }
+  .lang-presets button:hover { background:var(--yel); border-color:var(--ink); }
+  .langs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:2px 0 12px; }
+  .langs button { border:1.5px solid #E4DFD4; background:#F8F6F1; color:var(--muted); border-radius:10px; padding:5px 2px; font-size:11.5px; font-weight:600; letter-spacing:-.01em; cursor:pointer; transition:all .12s; white-space:nowrap; }
+  .langs button:hover { border-color:#BFB8A9; color:var(--ink); }
+  .langs button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.12); }
+  .langs button[aria-pressed="true"]::before { content:"✓ "; color:var(--yel); font-weight:800; }
+
+  .prov { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+  .prov button { grid-column:span 2; } .prov button:nth-child(n+4) { grid-column:span 3; }
+  .prov button { border:1.5px solid transparent; background:#fff; border-radius:12px; padding:7px 0; font-size:13px; font-weight:600; cursor:pointer; box-shadow:0 1px 2px rgba(60,50,30,.06); }
+  .prov button small { display:block; font-size:11px; color:var(--muted); font-weight:400; }
+  .prov button[aria-pressed="true"] { border-color:var(--ink); }
+  .fld { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .fld:last-child { border-bottom:0; }
+  .fld label { color:var(--muted); flex:none; }
+  .fld input, .fld select { border:0; background:none; text-align:right; min-width:0; flex:1; padding:2px 0; outline:0; }
+  .fld select { text-align-last:right; cursor:pointer; }
+  .fld input::placeholder { color:#B5AFA3; }
+  .fld:focus-within label { color:var(--ink); }
+  .hint { font-size:12px; color:var(--muted); padding:0 4px; }
+  .act { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .act button { border:0; background:var(--ink); color:#fff; font-weight:600; border-radius:999px; padding:8px 18px; cursor:pointer; flex:none; }
+  .act button:disabled { opacity:.5; cursor:default; }
+  #status { font-size:12px; color:var(--muted); min-width:0; overflow-wrap:anywhere; }
+  #status b { background:var(--yel); color:var(--ink); border-radius:5px; padding:0 5px; margin-right:5px; }
+  #status b.err { background:#F6D9D2; color:#A1301A; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <b><img src="icon48.png" alt="">反转X</b>
+    <span class="pill" id="pill">翻译开着</span>
+  </div>
+  <div class="big"><strong id="blocked">0</strong><span>条谩骂已挡下</span><strong id="keepN">0</strong><span>人看原文</span></div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="main" aria-selected="true">阅读与发送</button>
+    <button role="tab" data-tab="model" aria-selected="false">翻译模型</button>
+  </div>
+
+  <section id="tab-main">
+    <div class="card">
+      <label class="row"><span class="t">阅读翻译<small>按下方勾选的语种自动翻译 · <kbd>Alt</kbd> <kbd>T</kbd></small></span><input type="checkbox" class="sw" id="readOn"></label>
+      <label class="row"><span class="t">发送前中译英<small>发帖框里可点「保持原文」</small></span><input type="checkbox" class="sw" id="replyOn"></label>
+      <div class="row"><span class="t">回复语言<small id="replyLangHint">对方写中文就回中文</small></span>
+        <div class="seg" id="replyLang"><button data-v="follow">跟随对方</button><button data-v="en">总是英文</button></div></div>
+      <label class="row"><span class="t">屏蔽脏话谩骂<small>人身攻击类帖子直接隐藏</small></span><input type="checkbox" class="sw" id="blockOn"></label>
+    </div>
+    <div class="card">
+      <div class="row" style="border:0;padding-bottom:6px">
+        <span class="t">需要翻译的语言<small id="langHint">已选 12/12 种 · 点选自由开关</small></span>
+        <div class="lang-presets" id="langPresets">
+          <button type="button" data-preset="foreign" title="中文帖保持原文，所有外语帖翻成中文">仅翻外语</button>
+          <button type="button" data-preset="all">全选</button>
+          <button type="button" data-preset="none">清空</button>
+        </div>
+      </div>
+      <div class="langs" id="langGrid"></div>
+    </div>
+    <div class="card">
+      <div class="row" style="border:0;padding-bottom:6px"><span class="t">这些人的帖子不翻译<small>在某人主页点「这个账号的帖子都看原文」也会加进来</small></span></div>
+      <div class="stk" id="authors"><input class="add" id="addAuthor" placeholder="＋ @handle 回车" aria-label="添加 @handle"><button type="button" class="paste-btn" id="pasteAuthor" title="读取剪贴板中的 @handle 或主页链接并直接添加">粘贴添加</button></div>
+    </div>
+    <div class="hint" id="diag">状态检测中…</div>
+  </section>
+
+  <section id="tab-model" hidden>
+    <div class="prov" id="provider">
+      <button data-v="claude">Claude<small>Anthropic</small></button>
+      <button data-v="openai">GPT<small>OpenAI</small></button>
+      <button data-v="gemini">Gemini<small>Google</small></button>
+      <button data-v="deepseek">DeepSeek<small>深度求索</small></button>
+      <button data-v="custom">自定义<small>兼容接口</small></button>
+    </div>
+    <div class="card" data-p="claude">
+      <div class="fld"><label for="readModel">阅读用</label><select id="readModel">
+        <option value="claude-opus-5-5:fast">Opus 5.5 快速模式</option>
+        <option value="claude-opus-5-5">Opus 5.5 标准速度</option>
+        <option value="claude-sonnet-5-5">Sonnet 5.5</option>
+        <option value="claude-haiku-5-5">Haiku 5.5（最省）</option></select></div>
+      <div class="fld"><label for="replyModel">回复用</label><select id="replyModel">
+        <option value="claude-opus-5-5:fast">Opus 5.5 快速模式</option>
+        <option value="claude-opus-5-5">Opus 5.5 标准速度</option>
+        <option value="claude-sonnet-5-5">Sonnet 5.5</option></select></div>
+      <div class="fld"><label for="apiKey">API key</label><input type="password" id="apiKey" placeholder="sk-ant-…" autocomplete="off"></div>
+    </div>
+    <div class="card" data-p="openai" hidden>
+      <div class="fld"><label>模型</label><input data-key="openaiModel" list="m-openai" placeholder="gpt-6.2-sol"></div>
+      <div class="fld"><label>API key</label><input type="password" data-key="openaiKey" placeholder="sk-…" autocomplete="off"></div>
+    </div>
+    <div class="card" data-p="gemini" hidden>
+      <div class="fld"><label>模型</label><input data-key="geminiModel" list="m-gemini" placeholder="gemini-3.8-flash"></div>
+      <div class="fld"><label>API key</label><input type="password" data-key="geminiKey" placeholder="AIza…（Google AI Studio）" autocomplete="off"></div>
+    </div>
+    <div class="card" data-p="deepseek" hidden>
+      <div class="fld"><label>模型</label><input data-key="deepseekModel" list="m-deepseek" placeholder="deepseek-flash"></div>
+      <div class="fld"><label>API key</label><input type="password" data-key="deepseekKey" placeholder="sk-…" autocomplete="off"></div>
+    </div>
+    <div class="card" data-p="custom" hidden>
+      <div class="fld"><label>接口地址</label><input data-key="customBase" list="b-custom" placeholder="https://…/v1"></div>
+      <div class="fld"><label>模型</label><input data-key="customModel" placeholder="比如 qwen-plus"></div>
+      <div class="fld"><label>API key</label><input type="password" data-key="customKey" placeholder="sk-…" autocomplete="off"></div>
+    </div>
+    <div class="hint" id="provHint">模型出错或没配好时，自动用 Google 翻译顶上</div>
+    <div class="act"><span id="status"></span><button id="test">测试连接</button></div>
+  </section>
+</div>
+<datalist id="m-openai"><option value="gpt-6.2-sol"><option value="gpt-6.2-astra"><option value="gpt-5.6-luna"></datalist>
+<datalist id="m-gemini"><option value="gemini-3.8-flash"><option value="gemini-4-neon"><option value="gemini-4-carbon"></datalist>
+<datalist id="m-deepseek"><option value="deepseek-flash"><option value="deepseek-chat"><option value="deepseek-v4-pro"></datalist>
+<datalist id="b-custom">
+  <option value="https://openrouter.ai/api/v1">OpenRouter</option>
+  <option value="https://api.siliconflow.cn/v1">硅基流动</option>
+  <option value="https://dashscope.aliyuncs.com/compatible-mode/v1">阿里云百炼</option>
+  <option value="https://ark.cn-beijing.volces.com/api/v3">火山方舟</option>
+  <option value="https://api.moonshot.cn/v1">Kimi</option>
+  <option value="http://localhost:11434/v1">本机 Ollama</option>
+</datalist>
+<script src="popup.js"></script>
+</body>
+</html>

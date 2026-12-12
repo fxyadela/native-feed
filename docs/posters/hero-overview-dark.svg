@@ -1,0 +1,36 @@
+<svg viewBox="0 0 880 300" width="880" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dotsRepoDark" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#2C2B28" />
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="878" height="298" rx="20" fill="#161614" stroke="#2E2D29" stroke-width="2"/>
+  <rect x="1" y="1" width="878" height="298" rx="20" fill="url(#dotsRepoDark)" opacity="0.95"/>
+
+  <rect x="44" y="40" width="78" height="78" rx="20" fill="#FFFFFF" stroke="#FFD23F" stroke-width="2"/>
+  <text x="83" y="95" text-anchor="middle" fill="#1A1A18" font-size="44" font-weight="900" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif">𝕏</text>
+
+  <rect x="140" y="40" width="184" height="25" rx="12.5" fill="#FFD23F"/>
+  <text x="154" y="57" fill="#1A1A18" font-size="12" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">FLIP WEB APP · 反转工作台</text>
+  <text x="140" y="96" fill="#F5F3EE" font-size="30" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">把外语社区直接变成桌面母语 App</text>
+  <text x="140" y="124" fill="#B8B3A8" font-size="14" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">12 语种自由勾选 · 零翻译腔口语互译 · 帖主国家归属地 · 一键直出 Mac / iPhone / Chrome 三端</text>
+
+  <rect x="44" y="156" width="242" height="106" rx="14" fill="#22211E" stroke="#383630" stroke-width="1.5"/>
+  <text x="62" y="184" fill="#A8A397" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">01 · 任意目标平台</text>
+  <text x="62" y="212" fill="#F5F3EE" font-size="15.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">X · Reddit · HN · Bluesky</text>
+  <text x="62" y="238" fill="#A8A397" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">内置 8 大海外社区预设 + 自定义 JSON</text>
+
+  <text x="302" y="215" text-anchor="middle" fill="#FFD23F" font-size="20" font-weight="900" font-family="-apple-system, sans-serif">→</text>
+
+  <rect x="319" y="156" width="242" height="106" rx="14" fill="#FFD23F"/>
+  <text x="337" y="184" fill="#1A1A18" font-size="12" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">02 · 反转口语互译引擎</text>
+  <text x="337" y="212" fill="#1A1A18" font-size="15.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">12 语种独立勾选 · 秒级还原</text>
+  <text x="337" y="238" fill="#3B3830" font-size="12.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">一键仅翻外语 · 夜间防黑字 · 中译英回复</text>
+
+  <text x="577" y="215" text-anchor="middle" fill="#FFD23F" font-size="20" font-weight="900" font-family="-apple-system, sans-serif">→</text>
+
+  <rect x="594" y="156" width="242" height="106" rx="14" fill="#22211E" stroke="#FFD23F" stroke-width="1.8"/>
+  <text x="612" y="184" fill="#FFD23F" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">03 · 三端独立应用直出</text>
+  <text x="612" y="212" fill="#F5F3EE" font-size="15.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">Mac .app · iPhone .app</text>
+  <text x="612" y="238" fill="#A8A397" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">+ Chrome 扩展 · 反色高清图标自动生成</text>
+</svg>
