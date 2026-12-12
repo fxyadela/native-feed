@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         反转X（iPhone 专享版）
+// @name         母语刷 X（iPhone 专享版）
 // @namespace    https://github.com/alchaincyf/flip-for-x
 // @version      1.0.0
 // @description  X(Twitter) 全语种自动翻成简体中文、中文帖翻成英文 + 昵称后显示国家归属地 + 不翻译名单 + 一键中译英回复（支持自定义 DeepSeek Key + 免费 Google 翻译零配置兜底）
@@ -1147,7 +1147,7 @@ Output format: first line "@@0 OK" or "@@0 BLOCK", followed by the translation o
     const renderSheet = () => {
       sheet.innerHTML = `
         <div class="xbt-sheet-hd">
-          <b>⇄ 反转X（iPhone 专享）</b>
+          <b>⇄ 母语刷 X（iPhone 专享）</b>
           <button type="button" class="xbt-close" id="xbtClose">完成</button>
         </div>
         <div class="xbt-card">
@@ -1276,7 +1276,7 @@ Output format: first line "@@0 OK" or "@@0 BLOCK", followed by the translation o
     fab.dataset.xbt = 'fab';
     fab.className = 'xbt-fab' + (S.readOn ? '' : ' off');
     fab.textContent = '⇄';
-    fab.title = '反转X 设置';
+    fab.title = '母语刷 X 设置';
     fab.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openSheet(); });
     document.body.appendChild(fab);
   }

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/posters/hero-overview-dark.svg" />
-    <img src="docs/posters/hero-overview.svg" width="100%" alt="Flip Web App · 反转工作台：把外语社区直接变成桌面母语 App" />
+    <img src="docs/posters/hero-overview.svg" width="100%" alt="NativeFeed · 母语刷：把外语社区直接变成桌面母语 App" />
   </picture>
 </p>
 
@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong><a href="#快速开始">快速开始 →</a></strong> ·
-  <a href="#旗舰标杆反转x-pro">反转X Pro 旗舰版</a> ·
+  <a href="#旗舰标杆母语刷-x-pro">母语刷 X 旗舰版</a> ·
   <a href="#一键打包任意外语社区">一键打包任意平台</a> ·
   <a href="#六项实战防坑底座">工程防坑底座</a> ·
   <a href="#关于作者">关于作者</a>
@@ -25,17 +25,17 @@
 
 平时刷海外一手社区（X、Reddit、Hacker News、Product Hunt、Bluesky、Substack）时，传统翻译插件要么满嘴生硬的 AI 翻译腔，要么一刀切把所有语种写死全翻；而到了手机上，浏览器装不了扩展，简单拿网页套壳又会接连撞上 **Cloudflare 无限 `Verifying`、登录后重定向白屏、点一下就被 `Get the app` 踢回原版客户端** 等一堆暗坑。
 
-**Flip Web App（反转工作台）** 把我们在深度改造「反转X」过程中踩通的全部交互和原生容器底座，整理成了一套**开箱即用的三端成品 ＋ 跨平台一键打包工厂**：
+**NativeFeed（母语刷）** 把我们在深度打磨「母语刷 X」过程中踩通的全部交互和原生容器底座，整理成了一套**开箱即用的三端成品 ＋ 跨平台一键打包工厂**：
 
 | 模块 | 你能直接拿到什么 |
 |---|---|
-| [1. 反转X Pro 旗舰版](#旗舰标杆反转x-pro) | 适配 X 最新无 `data-testid` 页面架构的 Chrome 扩展 ＋ iPhone 桌面独立 App：12 语种自由勾选、帖主国家归属地徽章、夜间防黑字、发送前地道中译英 |
+| [1. 母语刷 X 旗舰版](#旗舰标杆母语刷-x-pro) | 适配 X 最新无 `data-testid` 页面架构的 Chrome 扩展 ＋ iPhone 桌面独立 App：12 语种自由勾选、帖主国家归属地徽章、夜间防黑字、发送前地道中译英 |
 | [2. 跨平台一键打包脚手架](#一键打包任意外语社区) | 内置 Reddit / HN / Product Hunt / Bluesky / Threads / Substack / GitHub 预设，3 秒编译出带反色图标的 **Mac 独立 `.app`**、**iPhone Xcode 工程**与 **Chrome 插件** |
-| [3. Agent Skill 技能包](#作为-agent-skill-安装) | 装进 Claude Code / Codex / Antigravity 后，直接对 AI 说「帮我把某某网站打包成反转翻译桌面 App」，自动抓选择器并出齐三端安装包 |
+| [3. Agent Skill 技能包](#作为-agent-skill-安装) | 装进 Claude Code / Codex / Antigravity 后，直接对 AI 说「用母语刷把某某网站打包成桌面 App」，自动抓选择器并出齐三端安装包 |
 
 ---
 
-## 旗舰标杆：反转X Pro
+## 旗舰标杆：母语刷 X Pro
 
 在 [@alchaincyf/flip-for-x](https://github.com/alchaincyf/flip-for-x) 的初代双向翻译思路上深度重构，补齐日常高频刷推的核心体验：
 
@@ -53,9 +53,9 @@
 
 ```bash
 # 一键把 Hacker News 打包成 Mac 桌面独立 .app + iPhone 工程 + Chrome 插件
-python3 skill/flip-web-app/scripts/scaffold_flip_app.py \
+python3 skill/native-feed/scripts/scaffold_flip_app.py \
   --preset hn \
-  --out ./dist/FlipHN \
+  --out ./dist/NativeFeedHN \
   --build-mac
 ```
 
@@ -65,7 +65,7 @@ python3 skill/flip-web-app/scripts/scaffold_flip_app.py \
 
 ## 六项实战防坑底座
 
-| 常见套壳与插件翻车点 | Flip Web App 的工程解法 |
+| 常见套壳与插件翻车点 | NativeFeed（母语刷）的工程解法 |
 |---|---|
 | **夜间模式文字全黑看不见** | 实时解析页面背景明度（`luminance < 128`）并监听主题切换，深色背景强制锁定高对比浅色字 |
 | **内嵌网页卡死 `Verifying...`** | 不篡改页面主世界 `window.fetch`、不伪造过时系统版本，脚本与原生 `URLSession` 跨域桥接全量隔离在 `WKContentWorld` 独立沙箱 |
@@ -78,25 +78,25 @@ python3 skill/flip-web-app/scripts/scaffold_flip_app.py \
 
 ## 快速开始
 
-### 1. 电脑安装《反转X Pro》Chrome 扩展
+### 1. 电脑安装《母语刷 X》Chrome 扩展
 1. 下载本仓库，Chrome 打开 `chrome://extensions` 并开启右上角**「开发者模式」**。
 2. 点击**「加载已解压的扩展程序」**，选择 `examples/flip-for-x-pro/chrome-extension`。
 3. 点击浏览器右上角白底黑 `𝕏` 图标即可自由勾选想翻译的语种（可在「翻译模型」页填入自己的 API Key，不填默认走免费 Google 通道）。
 
-### 2. 手机安装《反转X Pro》到 iPhone 桌面
+### 2. 手机安装《母语刷 X》到 iPhone 桌面
 1. 用数据线或同一 Wi-Fi 连接已开启开发者模式的 iPhone，用 Xcode 打开 `examples/flip-for-x-pro/ios-app/FlipForX.xcodeproj`。
 2. 在 `Signing & Capabilities` 中选择你自己的 Apple ID（Personal Team 免费签名即可），编译运行安装到手机（或双击 `examples/flip-for-x-pro/一键安装到iPhone.command`）。
 3. 首次打开点 `Sign in` 登录一次账号即可永久保存，点左下角黄色 `⇄` 悬浮球随时开关 12 类翻译语种。
 
 ### 3. 作为 Agent Skill 安装
-把 `skill/flip-web-app` 复制到你的全局技能目录即可在任意对话里一句话调用：
+把 `skill/native-feed` 复制到你的全局技能目录即可在任意对话里一句话调用：
 
 ```bash
 # Antigravity
-cp -R skill/flip-web-app ~/.gemini/config/skills/
+cp -R skill/native-feed ~/.gemini/config/skills/
 
 # Claude Code / Codex 通用技能目录
-cp -R skill/flip-web-app ~/.agents/skills/
+cp -R skill/native-feed ~/.agents/skills/
 ```
 
 ---

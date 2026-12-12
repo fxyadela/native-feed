@@ -1,12 +1,12 @@
 ---
-name: flip-web-app
+name: native-feed
 description: >-
-  将任意海外或外语资讯/社区平台（如 Reddit、Hacker News、Product Hunt、Bluesky、Threads、Substack、GitHub Discussions 等）
-  一键改造成自带「反转X同款地道口语翻译＋12语种自由勾选＋作者白名单＋输入框一键中译英＋反转配色图标」的独立桌面 App（支持 Mac 电脑桌面独立 .app、iPhone 手机桌面独立 App 及 Chrome 浏览器插件三端输出）。
-  当用户说「把这个网站做成反转翻译桌面App」「按反转X的逻辑打包个App」「给某某平台做个同款翻译工作台/插件」「用 flip-web-app 打包」时使用。
+  母语刷（NativeFeed）：将任意海外或外语资讯/社区平台（如 X、Reddit、Hacker News、Product Hunt、Bluesky、Threads、Substack、GitHub Discussions 等）
+  一键改造成自带「地道口语母语翻译＋12语种自由勾选＋作者白名单＋输入框一键中译英＋反色高清图标」的独立桌面 App（支持 Mac 电脑桌面独立 .app、iPhone 手机桌面独立 App 及 Chrome 浏览器插件三端输出）。
+  当用户说「用母语刷打包这个网站」「把这个网站做成母语桌面App」「给某某平台做个同款母语刷/插件」「用 native-feed 打包」时使用。
 ---
 
-# flip-web-app：任意网页平台「反转翻译」一键打包桌面 App 工作流
+# native-feed（母语刷）：任意外语社区一键打包桌面母语 App 工作流
 
 把任意外语/多语种网站封装成**点开桌面图标就能像刷母语软件一样直接看、直接回**的独立客户端（Mac 桌面 `.app` / iPhone 桌面 `.app` / Chrome 扩展三端同源）。
 
@@ -72,7 +72,7 @@ description: >-
 执行 [scaffold_flip_app.py](./scripts/scaffold_flip_app.py)：
 
 ```bash
-python3 ~/.gemini/config/skills/flip-web-app/scripts/scaffold_flip_app.py \
+python3 ~/.gemini/config/skills/native-feed/scripts/scaffold_flip_app.py \
   --config /path/to/platform.json \
   --out /path/to/output_dir \
   --build-mac

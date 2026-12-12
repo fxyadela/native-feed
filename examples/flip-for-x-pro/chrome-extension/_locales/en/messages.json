@@ -1,8 +1,8 @@
 {
   "name": {
-    "message": "Flip for X"
+    "message": "NativeFeed for X"
   },
   "desc": {
-    "message": "Read X across languages: Chinese posts shown in English, English posts in Chinese. Write in Chinese, post natural English."
+    "message": "Read X like a native feed: toggle 12 languages with natural spoken translation, author region badges, dark-mode protection, and Chinese-to-English reply translation."
   }
 }
