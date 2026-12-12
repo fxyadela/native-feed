@@ -116,7 +116,6 @@ cp -R skill/flip-web-app ~/.agents/skills/
       <a href="https://www.xiaohongshu.com/user/profile/67952aba000000000e01356a"><img src="https://img.shields.io/badge/小红书-捏捏番茄-1A1A18.svg" alt="小红书" /></a>
       <a href="https://www.douyin.com/user/MS4wLjABAAAA8HEddoRiC7edoHeoDC48MvCoZuZMcY_EPjBv551akE8"><img src="https://img.shields.io/badge/抖音-捏捏番茄-1A1A18.svg" alt="抖音" /></a>
       <img src="https://img.shields.io/badge/视频号-捏捏番茄-EAE6DD.svg?labelColor=1A1A18" alt="视频号" />
-      <a href="https://fawen.fun"><img src="https://img.shields.io/badge/代表作-写了就发_fawen.fun-FFD23F.svg?labelColor=1A1A18" alt="写了就发" /></a>
     </td>
     <td width="136" align="center" valign="middle">
       <img src="docs/assets/wechat-public-qr.jpg" width="102" alt="公众号：捏捏番茄AI" /><br/>
